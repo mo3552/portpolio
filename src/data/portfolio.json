@@ -1,42 +1,65 @@
 {
-  "version": "1.0.0",
-  "updatedAt": "2026-12-15T17:00:00+09:00",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-15T17:30:00+09:00",
   "profile": {
     "name": "최경모",
     "englishName": "CHOI KYUNG MO",
-    "title": "AI · Product · Architecture",
-    "description": "서비스 기획부터 프론트엔드, 클라우드, AI 시스템 설계까지. 기술을 비즈니스 성과로 연결하는 15년 차 올라운더 개발자입니다.",
-    "availability": "개발운영총괄 · AX 전환 리드",
-    "location": "경기 부천시",
+    "title": "AI · Frontend · Architecture",
+    "description": "서비스 기획부터 프론트엔드, 클라우드, AI 시스템 설계까지. 16년 1개월간 기술을 비즈니스 성과로 연결해온 올라운더 개발자입니다. 현재 애버커스 지능플랫폼사업팀 책임연구원으로 LG ixi STT 서비스 고도화(KB)를 수행하고 있습니다.",
+    "availability": "애버커스 책임연구원 · 재직 중",
+    "location": "경기 부천시 원미동",
     "highlights": [
       {
         "id": "hl-years",
         "label": "EXPERIENCE",
-        "value": "15+ YRS",
-        "description": "대규모 웹·모바일·AI 서비스 개발 및 리딩"
+        "value": "16년 1개월",
+        "description": "웹·모바일·게임·AI/STT 서비스 개발 및 팀 리딩 (2008.12 ~ 현재)"
       },
       {
-        "id": "hl-domain",
-        "label": "CORE FOCUS",
-        "value": "AX & ARCH",
-        "description": "AI 모델 경량화, 에이전트 파이프라인, 시스템 설계"
+        "id": "hl-current",
+        "label": "CURRENT ROLE",
+        "value": "LG ixi STT (KB)",
+        "description": "Vue 3 SPA 전환, 공통 UI 40여 종 설계, 엔진 관리 및 인식 테스트 구현"
+      },
+      {
+        "id": "hl-patent",
+        "label": "PATENT & EDUCATION",
+        "value": "국제 특허 출원",
+        "description": "광고 차단 환경 대체 광고 송출 기술 · 한양대 컴퓨터공학과(중퇴, 3.8/4.5)"
       }
     ]
   },
   "experiences": [
     {
-      "id": "isg",
-      "period": "2026.05 — PRESENT",
-      "company": "아이스테이징아시아",
-      "position": "개발운영팀 부장 · 팀장",
+      "id": "abacus",
+      "period": "2026.09 — PRESENT",
+      "company": "애버커스",
+      "position": "지능플랫폼사업팀 책임연구원",
       "current": true,
-      "description": "개발운영을 총괄하며 신규 서비스 아키텍처와 AI 전환을 이끌고 있습니다.",
-      "skills": ["Python", "ONNX", "TensorFlow Lite", "LangChain", "MCP", "AI Agent"],
+      "description": "LG ixi 서비스 STT 시스템 서비스 개발 (KB STT 서비스 고도화 사업) 프론트엔드 개발을 담당하고 있습니다.",
+      "skills": ["Vue 3", "TypeScript", "ESLint", "TanStack", "Pinia", "SCSS", "wavesurfer.js", "Spring Boot", "JPA", "GitLab"],
       "achievements": [
-        "AI 모델 파인튜닝과 시스템 AX 전환 주도",
-        "온디바이스 모델 경량화 및 학습 데이터 전처리",
-        "AI 비전 기반 데이터 처리·미들웨어 파이프라인 설계",
-        "신규 서비스 아키텍처와 기획 설계, 아이템 발굴"
+        "React 프로젝트를 Vue 3 SPA로 전환하고 디렉터리 구조와 SCSS 기반 스타일 컨벤션 정립",
+        "공통 컴포넌트 40여 종 설계·구현 및 확인용 갤러리 구축 (버튼 74, 모달 71, 입력창 60, 배지 52, 테이블 44개 파일 재사용)",
+        "엔진 관리(검증셋 구성·차트, 엔진 적용/롤백, 배포 관리, 배치 요청·실행 순서 변경) 화면 및 API 연동 개발",
+        "인식 테스트 시뮬레이터·A/B 테스트, CER/WER 지표, 오인식·누락·삽입 시각화 및 PDF 다운로드 구현",
+        "wavesurfer.js 기반 파형 오디오 플레이어(세그먼트 청취, 드래그 구간 선택·재생·제외) 구현",
+        "서버 메뉴 데이터 기반 GNB·라우터 동적 등록, 권한별 화면 제어, 음원 청취 사유 입력 및 화면 복사 방지 적용"
+      ]
+    },
+    {
+      "id": "isg",
+      "period": "2026.05 — 2026.09",
+      "company": "㈜아이스테이징아시아",
+      "position": "개발운영팀 부장 · 팀장",
+      "current": false,
+      "description": "개발운영팀 총 책임을 맡아 신규 서비스 아키텍처 설계와 AI 전환(AX)을 주도했습니다.",
+      "skills": ["Python", "ONNX", "TensorFlow Lite", "LangChain", "MCP", "AI Agent", "React", "Next.js", "TypeScript", "Flutter", "AWS"],
+      "achievements": [
+        "신규 서비스 개발 및 유지보수 시스템 아키텍처·기획 설계",
+        "AI 모델 파인튜닝 및 시스템 AX화, 학습 데이터 전처리 수행",
+        "온디바이스 모델(ONNX, TFLite) 경량화 튜닝",
+        "MCP, LangChain 기반 AI 에이전트 개발 및 AI 비전 데이터 처리·미들웨어 파이프라인 설계"
       ]
     },
     {
@@ -45,26 +68,39 @@
       "company": "미투온",
       "position": "개발팀 팀원",
       "current": false,
-      "description": "온라인·모바일 게임 플랫폼 개발과 안정적인 서비스 운영을 담당했습니다.",
-      "skills": ["React", "Next.js", "Node.js", "AWS", "Database"],
+      "description": "온라인·모바일 게임 플랫폼 크로스 플랫폼 개발과 관리자 시스템 구축, 안정적인 서비스 운영을 담당했습니다.",
+      "skills": ["React", "Vite", "TypeScript", "SCSS", "Unity", "Spring Boot", "JPA", "AWS"],
       "achievements": [
         "신규 게임 서비스 성공적 론칭 및 초기 사용자 3만 명 확보",
-        "플랫폼 서버 최적화와 신규 기능 개발",
-        "서비스 응답 속도 개선 및 장애 발생률 20% 감소"
+        "Unity 기반 게임 웹 클라이언트(Canvas) 연동 및 크로스 플랫폼 관리자 개발",
+        "플랫폼 서버·DB 구조 최적화로 응답 속도 개선 및 장애 발생률 20% 감소"
       ]
     },
     {
       "id": "roy",
       "period": "2023.09 — 2025.02",
       "company": "로이글로벌",
-      "position": "선임연구원 · 팀장",
+      "position": "개발팀 선임연구원 · 팀장",
       "current": false,
-      "description": "웹·모바일 서비스를 기획하고 프론트엔드와 백엔드 모듈을 함께 개발했습니다.",
-      "skills": ["React", "Vue.js", "Next.js", "Nuxt.js", "Node.js", "AWS"],
+      "description": "판매형 카지노 게임 서비스와 실시간 웹·모바일 플랫폼을 기획하고 프론트엔드·백엔드 모듈을 개발했습니다.",
+      "skills": ["Vue 3", "React", "Vite", "Next.js", "Nuxt.js", "TypeScript", "SCSS", "StompJS", "Chart.js", "Spring Boot", "JPA", "Figma"],
       "achievements": [
-        "데이터베이스 구조와 서버 성능 최적화로 응답 속도 25% 개선",
-        "장애 발생률 40% 감소 및 신규 서비스 안정적 론칭",
-        "실시간 통신, 대시보드, CMS 등 글로벌 플랫폼 핵심 기능 구축"
+        "데이터베이스 구조와 서버 성능 최적화로 응답 속도 25% 개선 및 장애 발생률 40% 감소",
+        "StompJS 실시간 소켓 통신, Chart.js 통계 대시보드, JWT 보안 인증 및 관리자 CMS 구축",
+        "React·Vue 기반 SSR 환경 구축으로 SEO와 초기 로딩 속도 개선"
+      ]
+    },
+    {
+      "id": "withus",
+      "period": "2022.05 — 2023.07",
+      "company": "위드어스컴퍼니",
+      "position": "PL · 프론트엔드 개발",
+      "current": false,
+      "description": "가상화폐 지갑 및 백오피스 관리자 시스템을 구축했습니다.",
+      "skills": ["Vue 2", "Nuxt.js", "Webpack", "JavaScript", "Spring Boot", "JPA", "AWS", "GitLab", "Photoshop"],
+      "achievements": [
+        "가상화폐 지갑 웹 서비스 프론트엔드 아키텍처 및 UI 개발",
+        "백오피스 관리자, 보안 등급 관리 및 페이먼트 운영 도구 구축"
       ]
     },
     {
@@ -73,12 +109,25 @@
       "company": "에이스엔터테인먼트엘엘씨",
       "position": "개발팀 차장 · 팀장",
       "current": false,
-      "description": "크로스 플랫폼 모바일 애플리케이션과 클라우드 기반 서비스를 구축했습니다.",
-      "skills": ["Vue.js", "Nuxt.js", "Flutter", "AWS", "Docker", "CI/CD"],
+      "description": "게임사이트·가상화폐 연동 지갑과 크로스 플랫폼 모바일 애플리케이션, 클라우드 기반 서비스를 구축했습니다.",
+      "skills": ["Vue.js", "Nuxt.js", "Flutter", "JavaScript", "jQuery", "AWS", "Jenkins", "CI/CD", "SVN"],
       "achievements": [
-        "신규 앱 론칭으로 월간 사용자 5만 명 확보",
-        "클라우드 전환 프로젝트 주도로 운영 비용 약 15% 절감",
-        "DevOps 환경과 CI/CD 파이프라인 구축"
+        "신규 앱 론칭으로 월간 사용자 5만 명 확보 및 UX 개선",
+        "기존 온프레미스 시스템 클라우드 전환 주도로 운영 비용 약 15% 절감",
+        "DevOps 환경과 Jenkins 기반 CI/CD 파이프라인 구축"
+      ]
+    },
+    {
+      "id": "neov",
+      "period": "2014.03 — 2018.08",
+      "company": "네오브이",
+      "position": "프론트엔드 · 퍼블리싱",
+      "current": false,
+      "description": "광고 플랫폼 개발 및 커머스 서비스 구축을 담당했습니다.",
+      "skills": ["JavaScript", "jQuery", "Cordova", "PHP", "Node.js", "WordPress", "Bootstrap", "Photoshop"],
+      "achievements": [
+        "광고 차단(Ad-Block) 환경에서 대체 광고를 송출하는 기술 개발 및 국제 특허 출원",
+        "웹·모바일 광고 시스템 및 커머스 플랫폼 구축·운영"
       ]
     },
     {
@@ -87,73 +136,118 @@
       "company": "드림위즈",
       "position": "개발팀 과장",
       "current": false,
-      "description": "대규모 웹 서비스와 플랫폼을 개발하고 프로젝트 협업 체계를 운영했습니다.",
-      "skills": ["JavaScript", "HTML/CSS", "PHP", "Backend Architecture", "CI/CD"],
+      "description": "대규모 포털 웹 서비스 운영과 신규 플랫폼 개발, 팀 애자일 협업 체계를 운영했습니다.",
+      "skills": ["JavaScript", "Prototype", "jQuery", "jQuery UI", "PHP", "CGI", "Backend Architecture", "CI/CD"],
       "achievements": [
-        "서버 구조 개선으로 서비스 안정성 약 30% 향상",
-        "배포 자동화 도입으로 개발 효율성 20% 증가",
-        "신규 서비스 론칭으로 월간 사용자 10만 명 확보"
+        "서버·백엔드 아키텍처 개선으로 서비스 안정성 약 30% 향상",
+        "배포 자동화(CI/CD) 도입으로 개발 효율성 20% 증가",
+        "신규 기능 론칭으로 월간 사용자 10만 명 확보 및 인수·합병 기간 안정적 개발 환경 유지"
       ]
     }
   ],
   "projects": [
     {
-      "id": "ai-platform",
-      "title": "AI 시스템 AX 전환",
-      "description": "모델 파인튜닝부터 온디바이스 경량화, 비전 데이터 처리와 미들웨어 파이프라인까지 제품화 전 과정을 설계합니다.",
+      "id": "lg-ixi-stt",
+      "title": "LG ixi STT 서비스 고도화 (KB)",
+      "description": "React 프로젝트를 Vue 3 SPA로 전환하고 공통 UI 40여 종, 엔진 관리(검증셋·적용/롤백·배치), CER/WER 인식 테스트·PDF 리포트, wavesurfer.js 파형 플레이어, 동적 권한 메뉴 및 개인정보 보호 기능을 구현했습니다.",
       "image": "",
-      "technologies": ["Python", "ONNX", "TFLite", "LangChain", "MCP"],
-      "metric": "2026 — NOW",
+      "technologies": ["Vue 3", "TypeScript", "TanStack", "Pinia", "SCSS", "wavesurfer.js", "Spring Boot", "JPA"],
+      "metric": "공통 UI 40여 종 구축",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "ai-platform",
+      "title": "AI 모델 파인튜닝 및 AX 전환",
+      "description": "모델 파인튜닝부터 온디바이스(ONNX, TFLite) 경량화 튜닝, 비전 데이터 처리·미들웨어 파이프라인, MCP·LangChain 기반 AI 에이전트 개발까지 제품화 전 과정을 설계했습니다.",
+      "image": "",
+      "technologies": ["Python", "ONNX", "TFLite", "LangChain", "MCP", "React", "Next.js", "Flutter"],
+      "metric": "2026.05 — 2026.09",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "me2on",
+      "title": "게임플랫폼 크로스 플랫폼 & 관리자",
+      "description": "온라인·모바일 게임 플랫폼과 관리자 시스템을 구축하고, Unity 기반 게임을 웹(Canvas) 환경으로 연동해 안정적인 론칭과 트래픽 최적화를 수행했습니다.",
+      "image": "/portpolio/images/me2on.png",
+      "technologies": ["React", "Vite", "TypeScript", "SCSS", "Unity", "Spring Boot", "JPA", "AWS"],
+      "metric": "초기 3만 · 장애 20% 감소",
       "link": "",
       "github": ""
     },
     {
       "id": "roy",
-      "title": "글로벌 실시간 서비스 플랫폼",
-      "description": "React·Vue 기반 SSR 서비스, 실시간 소켓 통신, 데이터 시각화와 운영 CMS를 아우르는 플랫폼을 구축했습니다.",
+      "title": "판매형 카지노 서비스 & 실시간 CMS",
+      "description": "React·Vue 기반 SSR 서비스, StompJS 실시간 소켓 통신, Chart.js 통계 대시보드와 JWT 보안·페이먼트 운영 CMS를 아우르는 글로벌 플랫폼을 구축했습니다.",
       "image": "/portpolio/images/roy.png",
-      "technologies": ["React", "Vue.js", "Next.js", "StompJS", "Chart.js"],
-      "metric": "응답 속도 25% 개선",
+      "technologies": ["Vue 3", "React", "Vite", "StompJS", "Chart.js", "Spring Boot", "JPA"],
+      "metric": "응답 25% ↑ · 장애 40% ↓",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "withus",
+      "title": "가상화폐 지갑 및 백오피스 구축",
+      "description": "가상화폐 지갑 웹 서비스와 백오피스 관리자 시스템을 설계·개발하여 보안 등급 관리와 자산·운영 관리 워크플로우를 구축했습니다.",
+      "image": "/portpolio/images/withus.png",
+      "technologies": ["Vue 2", "Nuxt.js", "Webpack", "Spring Boot", "JPA", "AWS", "GitLab"],
+      "metric": "2022.05 — 2023.07",
       "link": "",
       "github": ""
     },
     {
       "id": "ace",
-      "title": "크로스 플랫폼 모바일 서비스",
-      "description": "신규 앱 기획과 개발, UX 개선 및 클라우드 전환을 주도해 안정적인 글로벌 서비스 기반을 만들었습니다.",
+      "title": "게임사이트 & 가상화폐 연동 지갑",
+      "description": "신규 모바일 앱 기획·개발, 가상화폐 연동 지갑 구현, UX 개선 및 클라우드 전환을 주도해 안정적인 글로벌 서비스 기반을 만들었습니다.",
       "image": "/portpolio/images/ace.jpg",
-      "technologies": ["Vue.js", "Nuxt.js", "Flutter", "AWS", "CI/CD"],
-      "metric": "MAU 5만 확보",
+      "technologies": ["Vue.js", "Nuxt.js", "Flutter", "JavaScript", "AWS", "Jenkins", "CI/CD"],
+      "metric": "MAU 5만 · 운영비 15% ↓",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "neov",
+      "title": "대체 광고 송출 및 커머스 플랫폼",
+      "description": "광고 차단(Ad-Block) 환경에서도 대체 광고를 안정적으로 송출하는 핵심 기술을 개발하고 커머스 서비스를 구축했습니다.",
+      "image": "",
+      "technologies": ["JavaScript", "jQuery", "Cordova", "PHP", "Node.js", "Bootstrap"],
+      "metric": "국제 특허 출원",
       "link": "",
       "github": ""
     },
     {
       "id": "dreamwiz",
-      "title": "대규모 웹 서비스 아키텍처",
-      "description": "대규모 트래픽을 처리하는 웹 서비스의 백엔드 구조를 개선하고 배포 자동화 환경을 구축했습니다.",
+      "title": "대규모 포털 웹 서비스 아키텍처",
+      "description": "대규모 트래픽을 처리하는 포털 서비스의 백엔드 구조를 개선하고 배포 자동화 환경을 구축해 안정성과 개발 효율을 크게 높였습니다.",
       "image": "/portpolio/images/dreamwiz.png",
-      "technologies": ["JavaScript", "PHP", "Architecture", "CI/CD"],
-      "metric": "안정성 30% 향상",
+      "technologies": ["JavaScript", "jQuery", "PHP", "CGI", "Architecture", "CI/CD"],
+      "metric": "안정성 30% ↑ · MAU 10만",
       "link": "",
       "github": ""
     }
   ],
   "skills": [
-    { "id": "sk-1", "name": "Python · Model Fine-tuning", "level": 5, "category": "AI & Data" },
-    { "id": "sk-2", "name": "ONNX · TensorFlow Lite", "level": 4, "category": "AI & Data" },
-    { "id": "sk-3", "name": "LangChain · MCP · Agent", "level": 4, "category": "AI & Data" },
-    { "id": "sk-4", "name": "CUDA · PyTorch · NLP", "level": 4, "category": "AI & Data" },
-    { "id": "sk-5", "name": "React · Next.js", "level": 5, "category": "Frontend" },
-    { "id": "sk-6", "name": "Vue.js · Nuxt.js", "level": 5, "category": "Frontend" },
-    { "id": "sk-7", "name": "Flutter · Kotlin · Android", "level": 4, "category": "Frontend" },
-    { "id": "sk-8", "name": "TypeScript · JavaScript", "level": 5, "category": "Frontend" },
-    { "id": "sk-9", "name": "Node.js · FastAPI · Django", "level": 4, "category": "Backend & Cloud" },
-    { "id": "sk-10", "name": "AWS · Lambda · Kubernetes", "level": 4, "category": "Backend & Cloud" },
-    { "id": "sk-11", "name": "Database · API Architecture", "level": 4, "category": "Backend & Cloud" },
-    { "id": "sk-12", "name": "CI/CD · DevOps", "level": 4, "category": "Backend & Cloud" },
-    { "id": "sk-13", "name": "Service Planning · UX", "level": 5, "category": "Leadership" },
-    { "id": "sk-14", "name": "Architecture · PL/PM", "level": 5, "category": "Leadership" },
-    { "id": "sk-15", "name": "Team Leadership", "level": 5, "category": "Leadership" }
+    { "id": "sk-ai-1", "name": "Python · Model Fine-tuning", "level": 5, "category": "AI & Data" },
+    { "id": "sk-ai-2", "name": "ONNX · TensorFlow Lite", "level": 4, "category": "AI & Data" },
+    { "id": "sk-ai-3", "name": "LangChain · MCP · AI Agent", "level": 4, "category": "AI & Data" },
+    { "id": "sk-ai-4", "name": "CUDA · PyTorch · TensorFlow · NLP", "level": 4, "category": "AI & Data" },
+    { "id": "sk-ai-5", "name": "Claude CLI · Antigravity", "level": 4, "category": "AI & Data", "note": "AI 보조 개발 워크플로우" },
+    { "id": "sk-fe-1", "name": "Vue 3 · Nuxt.js · Pinia · TanStack", "level": 5, "category": "Frontend" },
+    { "id": "sk-fe-2", "name": "React · Next.js · Vite", "level": 5, "category": "Frontend" },
+    { "id": "sk-fe-3", "name": "TypeScript · JavaScript (ES6+)", "level": 5, "category": "Frontend" },
+    { "id": "sk-fe-4", "name": "SCSS · Tailwind CSS · shadcn/ui", "level": 5, "category": "Frontend" },
+    { "id": "sk-fe-5", "name": "Flutter · Kotlin · Android · Cordova", "level": 4, "category": "Frontend" },
+    { "id": "sk-fe-6", "name": "wavesurfer.js · Chart.js · StompJS · Unity-Web", "level": 4, "category": "Frontend" },
+    { "id": "sk-be-1", "name": "Spring Boot · JPA · Node.js", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-be-2", "name": "FastAPI · Django · PHP", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-be-3", "name": "AWS · Lambda · Kubernetes", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-be-4", "name": "CI/CD · Jenkins · GitLab · GitHub · SVN", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-be-5", "name": "Database · API Architecture · JWT", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-ld-1", "name": "Service Planning · UI/UX Design", "level": 5, "category": "Leadership" },
+    { "id": "sk-ld-2", "name": "Architecture · PL/PM", "level": 5, "category": "Leadership" },
+    { "id": "sk-ld-3", "name": "Team Leadership · Agile 협업", "level": 5, "category": "Leadership" },
+    { "id": "sk-ot-1", "name": "Figma · Adobe XD · Zeplin · Photoshop", "level": 4, "category": "Other" }
   ],
   "contacts": [
     {
@@ -173,7 +267,7 @@
     {
       "id": "ct-location",
       "label": "LOCATION",
-      "value": "경기 부천시",
+      "value": "경기 부천시 원미동",
       "href": "",
       "type": "location"
     },
@@ -190,6 +284,13 @@
       "value": "linkedin.com/in/mario-choi-9987b878",
       "href": "https://www.linkedin.com/in/mario-choi-9987b878/",
       "type": "linkedin"
+    },
+    {
+      "id": "ct-portfolio",
+      "label": "PORTFOLIO",
+      "value": "mo3552.github.io/portpolio",
+      "href": "https://mo3552.github.io/portpolio/",
+      "type": "website"
     }
   ]
 }
