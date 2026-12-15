@@ -15,6 +15,27 @@ const STORAGE_KEY = 'choi-kyungmo-portfolio-json-v3';
 
 const defaultData = defaultDataJson as PortfolioData;
 
+// Thumbnails were resized to WebP; rewrite old PNG/JPG paths saved in
+// localStorage or imported JSON so they don't point at removed files.
+const LEGACY_THUMBNAILS: Record<string, string> = {
+  '/portpolio/images/me2on.png': '/portpolio/images/me2on.webp',
+  '/portpolio/images/roy.png': '/portpolio/images/roy.webp',
+  '/portpolio/images/withus.png': '/portpolio/images/withus.webp',
+  '/portpolio/images/ace.jpg': '/portpolio/images/ace.webp',
+  '/portpolio/images/dreamwiz.png': '/portpolio/images/dreamwiz.webp',
+};
+
+function migrateLegacyThumbnails(data: PortfolioData): PortfolioData {
+  return {
+    ...data,
+    projects: data.projects.map((project) =>
+      project.image && LEGACY_THUMBNAILS[project.image]
+        ? { ...project, image: LEGACY_THUMBNAILS[project.image] }
+        : project
+    ),
+  };
+}
+
 function isValidPortfolioData(value: unknown): value is PortfolioData {
   if (!value || typeof value !== 'object') return false;
   const candidate = value as Partial<PortfolioData>;
@@ -33,7 +54,7 @@ function loadInitialData(): PortfolioData {
     if (!raw) return defaultData;
     const parsed: unknown = JSON.parse(raw);
     if (isValidPortfolioData(parsed)) {
-      return {
+      return migrateLegacyThumbnails({
         ...defaultData,
         ...parsed,
         profile: {
@@ -43,7 +64,7 @@ function loadInitialData(): PortfolioData {
             ? parsed.profile.highlights
             : defaultData.profile.highlights,
         },
-      };
+      });
     }
   } catch {
     // Fallback to default bundled JSON
@@ -246,10 +267,12 @@ export function usePortfolioStore() {
           message: '올바른 portfolio.json 형식이 아닙니다. (profile, experiences, projects, skills, contacts 필요)',
         };
       }
-      setData({
-        ...parsed,
-        updatedAt: new Date().toISOString(),
-      });
+      setData(
+        migrateLegacyThumbnails({
+          ...parsed,
+          updatedAt: new Date().toISOString(),
+        })
+      );
       return { ok: true, message: `${file.name} 데이터를 성공적으로 불러왔습니다.` };
     } catch {
       return { ok: false, message: 'JSON 파일을 파싱하는 데 실패했습니다.' };
