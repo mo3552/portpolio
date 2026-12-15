@@ -137,7 +137,7 @@ export function ProjectsSection({
                   {project.metric && (
                     <Badge
                       variant="default"
-                      className="absolute left-3 top-3 text-[11px] tabular-nums"
+                      className="absolute bottom-3 right-3 border-red-600 bg-red-600 text-[11px] text-white tabular-nums"
                     >
                       {project.metric}
                     </Badge>
