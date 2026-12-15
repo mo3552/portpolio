@@ -89,7 +89,7 @@ export function ProjectsSection({
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, idx) => {
             const isDragging = dragIndex === idx;
             const isDragOver = dragOverIndex === idx && dragIndex !== idx;
@@ -111,7 +111,7 @@ export function ProjectsSection({
                 } ${isDragging ? 'opacity-50' : 'opacity-100'}`}
               >
                 {/* Image or architectural fallback frame */}
-                <div className="relative h-48 w-full overflow-hidden border-b border-border bg-muted">
+                <div className="relative h-56 w-full overflow-hidden border-b border-border bg-muted">
                   {project.image ? (
                     <img
                       src={project.image}
