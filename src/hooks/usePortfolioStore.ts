@@ -149,6 +149,37 @@ export function usePortfolioStore() {
     );
   }, []);
 
+  const moveProject = useCallback((id: string, direction: 'up' | 'down') => {
+    setData((prev) => {
+      const idx = prev.projects.findIndex((p) => p.id === id);
+      if (idx === -1) return prev;
+      const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
+      if (targetIdx < 0 || targetIdx >= prev.projects.length) return prev;
+      const next = [...prev.projects];
+      const [moved] = next.splice(idx, 1);
+      next.splice(targetIdx, 0, moved);
+      return updateTimestamp(prev, { projects: next });
+    });
+  }, []);
+
+  const reorderProjects = useCallback((fromIndex: number, toIndex: number) => {
+    setData((prev) => {
+      if (
+        fromIndex === toIndex ||
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= prev.projects.length ||
+        toIndex >= prev.projects.length
+      ) {
+        return prev;
+      }
+      const next = [...prev.projects];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return updateTimestamp(prev, { projects: next });
+    });
+  }, []);
+
   // Skills
   const addSkill = useCallback((item: Omit<SkillItem, 'id'>) => {
     setData((prev) =>
@@ -244,6 +275,8 @@ export function usePortfolioStore() {
     addProject,
     updateProject,
     deleteProject,
+    moveProject,
+    reorderProjects,
     addSkill,
     updateSkill,
     deleteSkill,

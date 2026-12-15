@@ -25,6 +25,8 @@ function App() {
     addProject,
     updateProject,
     deleteProject,
+    moveProject,
+    reorderProjects,
     addSkill,
     updateSkill,
     deleteSkill,
@@ -169,6 +171,18 @@ function App() {
             requireEdit(() => {
               deleteProject(id);
               showNotice('프로젝트 항목을 삭제했습니다.');
+            })
+          }
+          onMove={(id, direction) =>
+            requireEdit(() => {
+              moveProject(id, direction);
+              showNotice('프로젝트 순서를 변경했습니다.');
+            })
+          }
+          onReorder={(fromIndex, toIndex) =>
+            requireEdit(() => {
+              reorderProjects(fromIndex, toIndex);
+              showNotice('프로젝트 순서를 변경했습니다.');
             })
           }
         />
