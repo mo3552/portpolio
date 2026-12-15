@@ -1,0 +1,195 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15T17:00:00+09:00",
+  "profile": {
+    "name": "최경모",
+    "englishName": "CHOI KYUNG MO",
+    "title": "AI · Product · Architecture",
+    "description": "서비스 기획부터 프론트엔드, 클라우드, AI 시스템 설계까지. 기술을 비즈니스 성과로 연결하는 15년 차 올라운더 개발자입니다.",
+    "availability": "개발운영총괄 · AX 전환 리드",
+    "location": "경기 부천시",
+    "highlights": [
+      {
+        "id": "hl-years",
+        "label": "EXPERIENCE",
+        "value": "15+ YRS",
+        "description": "대규모 웹·모바일·AI 서비스 개발 및 리딩"
+      },
+      {
+        "id": "hl-domain",
+        "label": "CORE FOCUS",
+        "value": "AX & ARCH",
+        "description": "AI 모델 경량화, 에이전트 파이프라인, 시스템 설계"
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "id": "isg",
+      "period": "2026.05 — PRESENT",
+      "company": "아이스테이징아시아",
+      "position": "개발운영팀 부장 · 팀장",
+      "current": true,
+      "description": "개발운영을 총괄하며 신규 서비스 아키텍처와 AI 전환을 이끌고 있습니다.",
+      "skills": ["Python", "ONNX", "TensorFlow Lite", "LangChain", "MCP", "AI Agent"],
+      "achievements": [
+        "AI 모델 파인튜닝과 시스템 AX 전환 주도",
+        "온디바이스 모델 경량화 및 학습 데이터 전처리",
+        "AI 비전 기반 데이터 처리·미들웨어 파이프라인 설계",
+        "신규 서비스 아키텍처와 기획 설계, 아이템 발굴"
+      ]
+    },
+    {
+      "id": "me2on",
+      "period": "2025.08 — 2025.10",
+      "company": "미투온",
+      "position": "개발팀 팀원",
+      "current": false,
+      "description": "온라인·모바일 게임 플랫폼 개발과 안정적인 서비스 운영을 담당했습니다.",
+      "skills": ["React", "Next.js", "Node.js", "AWS", "Database"],
+      "achievements": [
+        "신규 게임 서비스 성공적 론칭 및 초기 사용자 3만 명 확보",
+        "플랫폼 서버 최적화와 신규 기능 개발",
+        "서비스 응답 속도 개선 및 장애 발생률 20% 감소"
+      ]
+    },
+    {
+      "id": "roy",
+      "period": "2023.09 — 2025.02",
+      "company": "로이글로벌",
+      "position": "선임연구원 · 팀장",
+      "current": false,
+      "description": "웹·모바일 서비스를 기획하고 프론트엔드와 백엔드 모듈을 함께 개발했습니다.",
+      "skills": ["React", "Vue.js", "Next.js", "Nuxt.js", "Node.js", "AWS"],
+      "achievements": [
+        "데이터베이스 구조와 서버 성능 최적화로 응답 속도 25% 개선",
+        "장애 발생률 40% 감소 및 신규 서비스 안정적 론칭",
+        "실시간 통신, 대시보드, CMS 등 글로벌 플랫폼 핵심 기능 구축"
+      ]
+    },
+    {
+      "id": "ace",
+      "period": "2019.06 — 2023.04",
+      "company": "에이스엔터테인먼트엘엘씨",
+      "position": "개발팀 차장 · 팀장",
+      "current": false,
+      "description": "크로스 플랫폼 모바일 애플리케이션과 클라우드 기반 서비스를 구축했습니다.",
+      "skills": ["Vue.js", "Nuxt.js", "Flutter", "AWS", "Docker", "CI/CD"],
+      "achievements": [
+        "신규 앱 론칭으로 월간 사용자 5만 명 확보",
+        "클라우드 전환 프로젝트 주도로 운영 비용 약 15% 절감",
+        "DevOps 환경과 CI/CD 파이프라인 구축"
+      ]
+    },
+    {
+      "id": "dreamwiz",
+      "period": "2008.12 — 2018.08",
+      "company": "드림위즈",
+      "position": "개발팀 과장",
+      "current": false,
+      "description": "대규모 웹 서비스와 플랫폼을 개발하고 프로젝트 협업 체계를 운영했습니다.",
+      "skills": ["JavaScript", "HTML/CSS", "PHP", "Backend Architecture", "CI/CD"],
+      "achievements": [
+        "서버 구조 개선으로 서비스 안정성 약 30% 향상",
+        "배포 자동화 도입으로 개발 효율성 20% 증가",
+        "신규 서비스 론칭으로 월간 사용자 10만 명 확보"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ai-platform",
+      "title": "AI 시스템 AX 전환",
+      "description": "모델 파인튜닝부터 온디바이스 경량화, 비전 데이터 처리와 미들웨어 파이프라인까지 제품화 전 과정을 설계합니다.",
+      "image": "",
+      "technologies": ["Python", "ONNX", "TFLite", "LangChain", "MCP"],
+      "metric": "2026 — NOW",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "roy",
+      "title": "글로벌 실시간 서비스 플랫폼",
+      "description": "React·Vue 기반 SSR 서비스, 실시간 소켓 통신, 데이터 시각화와 운영 CMS를 아우르는 플랫폼을 구축했습니다.",
+      "image": "/portpolio/images/roy.png",
+      "technologies": ["React", "Vue.js", "Next.js", "StompJS", "Chart.js"],
+      "metric": "응답 속도 25% 개선",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "ace",
+      "title": "크로스 플랫폼 모바일 서비스",
+      "description": "신규 앱 기획과 개발, UX 개선 및 클라우드 전환을 주도해 안정적인 글로벌 서비스 기반을 만들었습니다.",
+      "image": "/portpolio/images/ace.jpg",
+      "technologies": ["Vue.js", "Nuxt.js", "Flutter", "AWS", "CI/CD"],
+      "metric": "MAU 5만 확보",
+      "link": "",
+      "github": ""
+    },
+    {
+      "id": "dreamwiz",
+      "title": "대규모 웹 서비스 아키텍처",
+      "description": "대규모 트래픽을 처리하는 웹 서비스의 백엔드 구조를 개선하고 배포 자동화 환경을 구축했습니다.",
+      "image": "/portpolio/images/dreamwiz.png",
+      "technologies": ["JavaScript", "PHP", "Architecture", "CI/CD"],
+      "metric": "안정성 30% 향상",
+      "link": "",
+      "github": ""
+    }
+  ],
+  "skills": [
+    { "id": "sk-1", "name": "Python · Model Fine-tuning", "level": 5, "category": "AI & Data" },
+    { "id": "sk-2", "name": "ONNX · TensorFlow Lite", "level": 4, "category": "AI & Data" },
+    { "id": "sk-3", "name": "LangChain · MCP · Agent", "level": 4, "category": "AI & Data" },
+    { "id": "sk-4", "name": "CUDA · PyTorch · NLP", "level": 4, "category": "AI & Data" },
+    { "id": "sk-5", "name": "React · Next.js", "level": 5, "category": "Frontend" },
+    { "id": "sk-6", "name": "Vue.js · Nuxt.js", "level": 5, "category": "Frontend" },
+    { "id": "sk-7", "name": "Flutter · Kotlin · Android", "level": 4, "category": "Frontend" },
+    { "id": "sk-8", "name": "TypeScript · JavaScript", "level": 5, "category": "Frontend" },
+    { "id": "sk-9", "name": "Node.js · FastAPI · Django", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-10", "name": "AWS · Lambda · Kubernetes", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-11", "name": "Database · API Architecture", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-12", "name": "CI/CD · DevOps", "level": 4, "category": "Backend & Cloud" },
+    { "id": "sk-13", "name": "Service Planning · UX", "level": 5, "category": "Leadership" },
+    { "id": "sk-14", "name": "Architecture · PL/PM", "level": 5, "category": "Leadership" },
+    { "id": "sk-15", "name": "Team Leadership", "level": 5, "category": "Leadership" }
+  ],
+  "contacts": [
+    {
+      "id": "ct-email",
+      "label": "EMAIL",
+      "value": "mo3552@gmail.com",
+      "href": "mailto:mo3552@gmail.com",
+      "type": "email"
+    },
+    {
+      "id": "ct-phone",
+      "label": "PHONE",
+      "value": "010-6304-3552",
+      "href": "tel:010-6304-3552",
+      "type": "phone"
+    },
+    {
+      "id": "ct-location",
+      "label": "LOCATION",
+      "value": "경기 부천시",
+      "href": "",
+      "type": "location"
+    },
+    {
+      "id": "ct-github",
+      "label": "GITHUB",
+      "value": "github.com/mo3552",
+      "href": "https://github.com/mo3552/",
+      "type": "github"
+    },
+    {
+      "id": "ct-linkedin",
+      "label": "LINKEDIN",
+      "value": "linkedin.com/in/mario-choi-9987b878",
+      "href": "https://www.linkedin.com/in/mario-choi-9987b878/",
+      "type": "linkedin"
+    }
+  ]
+}
