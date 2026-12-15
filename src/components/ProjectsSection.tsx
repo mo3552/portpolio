@@ -110,12 +110,16 @@ export function ProjectsSection({
                     : 'border-border hover:border-foreground'
                 } ${isDragging ? 'opacity-50' : 'opacity-100'}`}
               >
-                {/* Image or architectural fallback frame */}
-                <div className="relative h-56 w-full overflow-hidden border-b border-border bg-muted">
+                {/* Thumbnail area keeps the stored images' 2:1 ratio at every column count */}
+                <div className="relative aspect-[2/1] w-full overflow-hidden border-b border-border bg-muted">
                   {project.image ? (
                     <img
                       src={project.image}
                       alt={project.title}
+                      width={1200}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top"
                       draggable={false}
                     />
