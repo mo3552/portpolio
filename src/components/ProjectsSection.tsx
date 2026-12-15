@@ -7,12 +7,19 @@ import type { ProjectItem } from '@/types/portfolio';
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
+  isEditMode: boolean;
   onAdd: () => void;
   onEdit: (item: ProjectItem) => void;
   onDelete: (id: string) => void;
 }
 
-export function ProjectsSection({ projects, onAdd, onEdit, onDelete }: ProjectsSectionProps) {
+export function ProjectsSection({
+  projects,
+  isEditMode,
+  onAdd,
+  onEdit,
+  onDelete,
+}: ProjectsSectionProps) {
   return (
     <section id="projects" className="border-b border-border bg-secondary/20 py-12 sm:py-16">
       <div className="container">
@@ -22,6 +29,7 @@ export function ProjectsSection({ projects, onAdd, onEdit, onDelete }: ProjectsS
           title="프로젝트"
           count={projects.length}
           addLabel="프로젝트 추가"
+          isEditMode={isEditMode}
           onAdd={onAdd}
         />
 
@@ -59,28 +67,30 @@ export function ProjectsSection({ projects, onAdd, onEdit, onDelete }: ProjectsS
                   </Badge>
                 )}
 
-                <div className="absolute right-3 top-3 flex items-center gap-1">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-7 w-7 bg-background"
-                    onClick={() => onEdit(project)}
-                    title="프로젝트 수정"
-                    aria-label={`${project.title} 수정`}
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-7 w-7 bg-background hover:border-destructive hover:text-destructive"
-                    onClick={() => onDelete(project.id)}
-                    title="프로젝트 삭제"
-                    aria-label={`${project.title} 삭제`}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
+                {isEditMode && (
+                  <div className="absolute right-3 top-3 flex items-center gap-1">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7 bg-background"
+                      onClick={() => onEdit(project)}
+                      title="프로젝트 수정"
+                      aria-label={`${project.title} 수정`}
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7 bg-background hover:border-destructive hover:text-destructive"
+                      onClick={() => onDelete(project.id)}
+                      title="프로젝트 삭제"
+                      aria-label={`${project.title} 삭제`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                )}
               </div>
 
               <CardHeader className="pb-3">
@@ -127,17 +137,19 @@ export function ProjectsSection({ projects, onAdd, onEdit, onDelete }: ProjectsS
           ))}
 
           {/* Quick + Add Card inside the grid */}
-          <button
-            type="button"
-            onClick={onAdd}
-            className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border-strong bg-background p-6 text-muted-foreground transition-colors hover:border-foreground hover:bg-accent hover:text-foreground"
-          >
-            <div className="rounded-md border border-border-strong bg-card p-3">
-              <Plus className="h-6 w-6" />
-            </div>
-            <span className="text-sm font-semibold">새 프로젝트 추가</span>
-            <span className="text-xs text-muted-foreground">클릭하여 JSON 데이터에 항목 추가</span>
-          </button>
+          {isEditMode && (
+            <button
+              type="button"
+              onClick={onAdd}
+              className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border-strong bg-background p-6 text-muted-foreground transition-colors hover:border-foreground hover:bg-accent hover:text-foreground"
+            >
+              <div className="rounded-md border border-border-strong bg-card p-3">
+                <Plus className="h-6 w-6" />
+              </div>
+              <span className="text-sm font-semibold">새 프로젝트 추가</span>
+              <span className="text-xs text-muted-foreground">클릭하여 JSON 데이터에 항목 추가</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

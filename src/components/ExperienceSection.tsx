@@ -7,6 +7,7 @@ import type { ExperienceItem } from '@/types/portfolio';
 
 interface ExperienceSectionProps {
   experiences: ExperienceItem[];
+  isEditMode: boolean;
   onAdd: () => void;
   onEdit: (item: ExperienceItem) => void;
   onDelete: (id: string) => void;
@@ -14,6 +15,7 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({
   experiences,
+  isEditMode,
   onAdd,
   onEdit,
   onDelete,
@@ -27,16 +29,19 @@ export function ExperienceSection({
           title="경력"
           count={experiences.length}
           addLabel="경력 추가"
+          isEditMode={isEditMode}
           onAdd={onAdd}
         />
 
         {experiences.length === 0 ? (
           <Card className="border-dashed p-10 text-center">
             <p className="text-sm text-muted-foreground">등록된 경력이 없습니다.</p>
-            <Button variant="add" size="sm" onClick={onAdd} className="mt-4">
-              <Plus className="h-4 w-4" />
-              첫 경력 추가하기
-            </Button>
+            {isEditMode && (
+              <Button variant="add" size="sm" onClick={onAdd} className="mt-4">
+                <Plus className="h-4 w-4" />
+                첫 경력 추가하기
+              </Button>
+            )}
           </Card>
         ) : (
           <div className="grid gap-4">
@@ -69,27 +74,29 @@ export function ExperienceSection({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        onClick={() => onEdit(exp)}
-                        title="경력 수정"
-                        aria-label={`${exp.company} 수정`}
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        onClick={() => onDelete(exp.id)}
-                        title="경력 삭제"
-                        aria-label={`${exp.company} 삭제`}
-                        className="hover:border-destructive hover:text-destructive"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    </div>
+                    {isEditMode && (
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => onEdit(exp)}
+                          title="경력 수정"
+                          aria-label={`${exp.company} 수정`}
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => onDelete(exp.id)}
+                          title="경력 삭제"
+                          aria-label={`${exp.company} 삭제`}
+                          className="hover:border-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </CardHeader>
 

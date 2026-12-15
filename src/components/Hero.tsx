@@ -12,6 +12,7 @@ interface HeroProps {
     skills: number;
     contacts: number;
   };
+  isEditMode: boolean;
   onEditProfile: () => void;
   onAddHighlight: () => void;
   onDeleteHighlight: (id: string) => void;
@@ -20,6 +21,7 @@ interface HeroProps {
 export function Hero({
   profile,
   counts,
+  isEditMode,
   onEditProfile,
   onAddHighlight,
   onDeleteHighlight,
@@ -35,47 +37,49 @@ export function Hero({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     {profile.availability && (
-                      <Badge variant="default" className="font-mono text-[11px]">
+                      <Badge variant="default" className="text-[11px]">
                         {profile.availability}
                       </Badge>
                     )}
-                    <Badge variant="outline" className="gap-1 font-mono text-[11px]">
+                    <Badge variant="outline" className="gap-1 text-[11px]">
                       <MapPin className="h-3 w-3" />
                       {profile.location}
                     </Badge>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={onEditProfile}
-                      title="프로필 수정"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                      <span>프로필 수정</span>
-                    </Button>
-                    <Button
-                      variant="add"
-                      size="icon"
-                      onClick={onAddHighlight}
-                      title="핵심 지표 추가"
-                      aria-label="핵심 지표 추가"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </Button>
-                  </div>
+                  {isEditMode && (
+                    <div className="flex items-center gap-1.5">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={onEditProfile}
+                        title="프로필 수정"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        <span>프로필 수정</span>
+                      </Button>
+                      <Button
+                        variant="add"
+                        size="icon"
+                        onClick={onAddHighlight}
+                        title="핵심 지표 추가"
+                        aria-label="핵심 지표 추가"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-2 border-t border-border pt-5">
                   {profile.englishName && (
-                    <p className="font-mono text-xs font-medium tracking-[0.22em] text-muted-foreground">
+                    <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground">
                       {profile.englishName}
                     </p>
                   )}
                   <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                     {profile.name}
                   </h1>
-                  <p className="inline-block rounded-sm border border-border bg-secondary px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-foreground sm:text-sm">
+                  <p className="inline-block rounded-sm border border-border bg-secondary px-2.5 py-1 text-xs font-semibold tracking-wide text-foreground sm:text-sm">
                     {profile.title}
                   </p>
                 </div>
@@ -106,42 +110,34 @@ export function Hero({
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-2">
             {/* Live Section Counters */}
             <div className="flex flex-col justify-between rounded-md border border-border bg-card p-4">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 EXPERIENCES
               </span>
-              <span className="mt-2 font-mono text-3xl font-bold tabular-nums">
-                {counts.experiences}
-              </span>
+              <span className="mt-2 text-3xl font-bold tabular-nums">{counts.experiences}</span>
               <span className="mt-1 text-xs text-muted-foreground">등록된 경력</span>
             </div>
 
             <div className="flex flex-col justify-between rounded-md border border-border bg-card p-4">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 PROJECTS
               </span>
-              <span className="mt-2 font-mono text-3xl font-bold tabular-nums">
-                {counts.projects}
-              </span>
+              <span className="mt-2 text-3xl font-bold tabular-nums">{counts.projects}</span>
               <span className="mt-1 text-xs text-muted-foreground">등록된 프로젝트</span>
             </div>
 
             <div className="flex flex-col justify-between rounded-md border border-border bg-card p-4">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 SKILL INVENTORY
               </span>
-              <span className="mt-2 font-mono text-3xl font-bold tabular-nums">
-                {counts.skills}
-              </span>
+              <span className="mt-2 text-3xl font-bold tabular-nums">{counts.skills}</span>
               <span className="mt-1 text-xs text-muted-foreground">보유 기술 스택</span>
             </div>
 
             <div className="flex flex-col justify-between rounded-md border border-border bg-card p-4">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                 CONTACTS
               </span>
-              <span className="mt-2 font-mono text-3xl font-bold tabular-nums">
-                {counts.contacts}
-              </span>
+              <span className="mt-2 text-3xl font-bold tabular-nums">{counts.contacts}</span>
               <span className="mt-1 text-xs text-muted-foreground">연락 채널</span>
             </div>
 
@@ -152,19 +148,21 @@ export function Hero({
                 className="group relative flex flex-col justify-between rounded-md border border-border bg-card p-4 hover:border-foreground sm:col-span-2"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                     {hl.label}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onDeleteHighlight(hl.id)}
-                    aria-label={`${hl.label} 삭제`}
-                    className="rounded-sm border border-border p-1 text-muted-foreground transition-colors hover:border-destructive hover:text-destructive"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </button>
+                  {isEditMode && (
+                    <button
+                      type="button"
+                      onClick={() => onDeleteHighlight(hl.id)}
+                      aria-label={`${hl.label} 삭제`}
+                      className="rounded-sm border border-border p-1 text-muted-foreground transition-colors hover:border-destructive hover:text-destructive"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </button>
+                  )}
                 </div>
-                <span className="mt-1 font-mono text-xl font-bold tracking-tight">{hl.value}</span>
+                <span className="mt-1 text-xl font-bold tracking-tight">{hl.value}</span>
                 {hl.description && (
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {hl.description}

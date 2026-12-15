@@ -19,6 +19,7 @@ import type { ContactItem, ContactType } from '@/types/portfolio';
 
 interface ContactSectionProps {
   contacts: ContactItem[];
+  isEditMode: boolean;
   onAdd: () => void;
   onDelete: (id: string) => void;
 }
@@ -40,7 +41,12 @@ function getContactIcon(type: ContactType) {
   }
 }
 
-export function ContactSection({ contacts, onAdd, onDelete }: ContactSectionProps) {
+export function ContactSection({
+  contacts,
+  isEditMode,
+  onAdd,
+  onDelete,
+}: ContactSectionProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopy = async (id: string, value: string) => {
@@ -62,6 +68,7 @@ export function ContactSection({ contacts, onAdd, onDelete }: ContactSectionProp
           title="연락처"
           count={contacts.length}
           addLabel="연락처 추가"
+          isEditMode={isEditMode}
           onAdd={onAdd}
         />
 
@@ -85,16 +92,18 @@ export function ContactSection({ contacts, onAdd, onDelete }: ContactSectionProp
                       {contact.label}
                     </Badge>
                   </div>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-7 w-7 hover:border-destructive hover:text-destructive"
-                    onClick={() => onDelete(contact.id)}
-                    title="연락처 삭제"
-                    aria-label={`${contact.label} 삭제`}
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
+                  {isEditMode && (
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7 hover:border-destructive hover:text-destructive"
+                      onClick={() => onDelete(contact.id)}
+                      title="연락처 삭제"
+                      aria-label={`${contact.label} 삭제`}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  )}
                 </div>
 
                 <p className="break-all text-sm font-semibold text-foreground">{contact.value}</p>
@@ -135,14 +144,16 @@ export function ContactSection({ contacts, onAdd, onDelete }: ContactSectionProp
             );
           })}
 
-          <button
-            type="button"
-            onClick={onAdd}
-            className="flex min-h-[140px] flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-border-strong bg-background p-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-foreground hover:bg-accent hover:text-foreground"
-          >
-            <Plus className="h-4 w-4" />
-            <span>새 연락 채널 추가</span>
-          </button>
+          {isEditMode && (
+            <button
+              type="button"
+              onClick={onAdd}
+              className="flex min-h-[140px] flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-border-strong bg-background p-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-foreground hover:bg-accent hover:text-foreground"
+            >
+              <Plus className="h-4 w-4" />
+              <span>새 연락 채널 추가</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

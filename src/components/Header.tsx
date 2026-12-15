@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
-import { Download, Menu, RotateCcw, Upload, X } from 'lucide-react';
+import { Download, Lock, LockOpen, Menu, RotateCcw, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
 interface HeaderProps {
   name: string;
+  isEditMode: boolean;
+  onToggleLock: () => void;
   onExportJson: () => void;
   onImportJson: (file: File) => void;
   onReset: () => void;
@@ -18,7 +20,14 @@ const navLinks = [
   { href: '#contact', label: '연락처' },
 ];
 
-export function Header({ name, onExportJson, onImportJson, onReset }: HeaderProps) {
+export function Header({
+  name,
+  isEditMode,
+  onToggleLock,
+  onExportJson,
+  onImportJson,
+  onReset,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -40,9 +49,11 @@ export function Header({ name, onExportJson, onImportJson, onReset }: HeaderProp
         >
           <span className="h-2 w-2 rounded-full bg-foreground" />
           <span className="text-sm font-bold tracking-tight">{name} 포트폴리오</span>
-          <Badge variant="muted" className="hidden font-mono text-[10px] sm:inline-flex">
-            JSON
-          </Badge>
+          {isEditMode && (
+            <Badge variant="default" className="hidden text-[10px] sm:inline-flex">
+              편집 중
+            </Badge>
+          )}
         </a>
 
         {/* Desktop Nav */}
@@ -58,54 +69,79 @@ export function Header({ name, onExportJson, onImportJson, onReset }: HeaderProp
           ))}
         </nav>
 
-        {/* JSON Controls */}
-        <div className="hidden items-center gap-1.5 md:flex">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            onChange={handleFileChange}
-            className="hidden"
-          />
+        {/* Controls */}
+        <div className="flex items-center gap-1.5">
+          {isEditMode && (
+            <div className="hidden items-center gap-1.5 md:flex">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+                title="JSON 파일 불러오기"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                <span>JSON 불러오기</span>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onExportJson}
+                title="현재 데이터를 portfolio.json으로 저장"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>JSON 저장</span>
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onReset}
+                title="기본 portfolio.json으로 초기화"
+                aria-label="초기화"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          )}
+
+          {/* Lock / Login Button */}
+          <Button
+            variant={isEditMode ? 'default' : 'outline'}
+            size="sm"
+            onClick={onToggleLock}
+            title={isEditMode ? '편집 모드 잠그기 (로그아웃)' : '편집 모드 로그인'}
+            aria-label={isEditMode ? '편집 모드 잠그기' : '편집 모드 로그인'}
+          >
+            {isEditMode ? (
+              <>
+                <LockOpen className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">잠그기</span>
+              </>
+            ) : (
+              <>
+                <Lock className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">편집 로그인</span>
+              </>
+            )}
+          </Button>
+
+          {/* Mobile Menu Button */}
           <Button
             variant="outline"
-            size="sm"
-            onClick={() => fileInputRef.current?.click()}
-            title="JSON 파일 불러오기"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            <span>JSON 불러오기</span>
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onExportJson}
-            title="현재 데이터를 portfolio.json으로 저장"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>JSON 저장</span>
-          </Button>
-          <Button
-            variant="ghost"
             size="icon"
-            onClick={onReset}
-            title="기본 portfolio.json으로 초기화"
-            aria-label="초기화"
+            className="lg:hidden"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="메뉴 열기"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
         </div>
-
-        {/* Mobile Menu Button */}
-        <Button
-          variant="outline"
-          size="icon"
-          className="lg:hidden"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label="메뉴 열기"
-        >
-          {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </Button>
       </div>
 
       {/* Mobile Dropdown */}
@@ -124,43 +160,45 @@ export function Header({ name, onExportJson, onImportJson, onReset }: HeaderProp
                 </a>
               ))}
             </div>
-            <div className="flex flex-wrap gap-1.5 border-t border-border pt-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="flex-1"
-                onClick={() => {
-                  fileInputRef.current?.click();
-                  setMobileMenuOpen(false);
-                }}
-              >
-                <Upload className="h-3.5 w-3.5" />
-                JSON 불러오기
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="flex-1"
-                onClick={() => {
-                  onExportJson();
-                  setMobileMenuOpen(false);
-                }}
-              >
-                <Download className="h-3.5 w-3.5" />
-                JSON 저장
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  onReset();
-                  setMobileMenuOpen(false);
-                }}
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                초기화
-              </Button>
-            </div>
+            {isEditMode && (
+              <div className="flex flex-wrap gap-1.5 border-t border-border pt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex-1"
+                  onClick={() => {
+                    fileInputRef.current?.click();
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  JSON 불러오기
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex-1"
+                  onClick={() => {
+                    onExportJson();
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  JSON 저장
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    onReset();
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  초기화
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}

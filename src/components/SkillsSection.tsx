@@ -8,6 +8,7 @@ import { SKILL_CATEGORIES, type SkillItem } from '@/types/portfolio';
 
 interface SkillsSectionProps {
   skills: SkillItem[];
+  isEditMode: boolean;
   onAdd: () => void;
   onEdit: (item: SkillItem) => void;
   onDelete: (id: string) => void;
@@ -15,7 +16,13 @@ interface SkillsSectionProps {
 
 const LEVELS = [1, 2, 3, 4, 5];
 
-export function SkillsSection({ skills, onAdd, onEdit, onDelete }: SkillsSectionProps) {
+export function SkillsSection({
+  skills,
+  isEditMode,
+  onAdd,
+  onEdit,
+  onDelete,
+}: SkillsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
   const filteredSkills =
@@ -32,6 +39,7 @@ export function SkillsSection({ skills, onAdd, onEdit, onDelete }: SkillsSection
           title="스킬 인벤토리"
           count={skills.length}
           addLabel="스킬 추가"
+          isEditMode={isEditMode}
           onAdd={onAdd}
         />
 
@@ -74,28 +82,30 @@ export function SkillsSection({ skills, onAdd, onEdit, onDelete }: SkillsSection
                   </Badge>
                   <h3 className="text-sm font-bold leading-snug text-foreground">{skill.name}</h3>
                 </div>
-                <div className="flex items-center gap-1">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-7 w-7"
-                    onClick={() => onEdit(skill)}
-                    title="스킬 수정"
-                    aria-label={`${skill.name} 수정`}
-                  >
-                    <Pencil className="h-3 w-3" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-7 w-7 hover:border-destructive hover:text-destructive"
-                    onClick={() => onDelete(skill.id)}
-                    title="스킬 삭제"
-                    aria-label={`${skill.name} 삭제`}
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
-                </div>
+                {isEditMode && (
+                  <div className="flex items-center gap-1">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7"
+                      onClick={() => onEdit(skill)}
+                      title="스킬 수정"
+                      aria-label={`${skill.name} 수정`}
+                    >
+                      <Pencil className="h-3 w-3" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-7 w-7 hover:border-destructive hover:text-destructive"
+                      onClick={() => onDelete(skill.id)}
+                      title="스킬 삭제"
+                      aria-label={`${skill.name} 삭제`}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                )}
               </div>
 
               {skill.note && (
@@ -124,14 +134,16 @@ export function SkillsSection({ skills, onAdd, onEdit, onDelete }: SkillsSection
           ))}
 
           {/* Quick + Skill card */}
-          <button
-            type="button"
-            onClick={onAdd}
-            className="flex min-h-[120px] items-center justify-center gap-2 rounded-md border border-dashed border-border-strong bg-background p-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-foreground hover:bg-accent hover:text-foreground"
-          >
-            <Plus className="h-4 w-4" />
-            <span>스킬 인벤토리에 항목 추가</span>
-          </button>
+          {isEditMode && (
+            <button
+              type="button"
+              onClick={onAdd}
+              className="flex min-h-[120px] items-center justify-center gap-2 rounded-md border border-dashed border-border-strong bg-background p-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-foreground hover:bg-accent hover:text-foreground"
+            >
+              <Plus className="h-4 w-4" />
+              <span>스킬 인벤토리에 항목 추가</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

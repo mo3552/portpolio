@@ -11,7 +11,7 @@ import type {
 } from '@/types/portfolio';
 import { createId } from '@/lib/utils';
 
-const STORAGE_KEY = 'choi-kyungmo-portfolio-json-v2';
+const STORAGE_KEY = 'choi-kyungmo-portfolio-json-v3';
 
 const defaultData = defaultDataJson as PortfolioData;
 
