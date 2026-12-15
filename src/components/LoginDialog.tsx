@@ -12,9 +12,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-// SHA-256 hash of edit mode password (default: portpolio2026)
+// SHA-256 hash of edit mode password
 const DEFAULT_PASSWORD_HASH =
-  'a127aff4cf028c5ca91864de968c771a51ef2fa1b1b916343714a7a913be47b6';
+  '03f0fc290e066278ec53a637b5cfe3fec3623dc0bd11d57e4a3f16f58e6d3303';
 
 async function sha256Hex(text: string): Promise<string> {
   const data = new TextEncoder().encode(text);
