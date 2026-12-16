@@ -15,14 +15,19 @@ const STORAGE_KEY = 'choi-kyungmo-portfolio-json-v3';
 
 const defaultData = defaultDataJson as PortfolioData;
 
-// Thumbnails were resized to WebP; rewrite old PNG/JPG paths saved in
-// localStorage or imported JSON so they don't point at removed files.
+// Thumbnails were resized to WebP and renamed to sequential numbers; rewrite
+// old paths saved in localStorage or imported JSON so they don't break.
 const LEGACY_THUMBNAILS: Record<string, string> = {
-  '/portpolio/images/me2on.png': '/portpolio/images/me2on.webp',
-  '/portpolio/images/roy.png': '/portpolio/images/roy.webp',
-  '/portpolio/images/withus.png': '/portpolio/images/withus.webp',
-  '/portpolio/images/ace.jpg': '/portpolio/images/ace.webp',
-  '/portpolio/images/dreamwiz.png': '/portpolio/images/dreamwiz.webp',
+  '/portpolio/images/me2on.png': '/portpolio/images/01.webp',
+  '/portpolio/images/me2on.webp': '/portpolio/images/01.webp',
+  '/portpolio/images/roy.png': '/portpolio/images/02.webp',
+  '/portpolio/images/roy.webp': '/portpolio/images/02.webp',
+  '/portpolio/images/withus.png': '/portpolio/images/03.webp',
+  '/portpolio/images/withus.webp': '/portpolio/images/03.webp',
+  '/portpolio/images/ace.jpg': '/portpolio/images/04.webp',
+  '/portpolio/images/ace.webp': '/portpolio/images/04.webp',
+  '/portpolio/images/dreamwiz.png': '/portpolio/images/05.webp',
+  '/portpolio/images/dreamwiz.webp': '/portpolio/images/05.webp',
 };
 
 function migrateLegacyThumbnails(data: PortfolioData): PortfolioData {
